@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connaissances — Cellule et génétique</title>
+<meta name="description" content="Un cours illustré pour comprendre l’ADN, les protéines, la mitose et les mutations.">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #122c2a;
+  --dim: #425956;
+  --green: #1c6350;
+  --line: #cbded6;
+  --paper: #f5faf7;
+  font: 100%/1.65 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+a { color: var(--green); text-underline-offset: .24em }
+button, summary { cursor: pointer }
+:focus-visible { outline: 3px solid #ad4b29; outline-offset: 4px }
+.wrap { width: min(1050px, calc(100% - 2.5rem)); margin-inline: auto }
+header, footer { background: white; border-block-end: 1px solid var(--line) }
+.bar, footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; padding-block: .9rem }
+.brand, footer a { font-family: Georgia, serif; font-weight: bold; font-size: 1.4rem; text-decoration: none }
+nav { display: flex; flex-wrap: wrap; gap: .45rem 1.25rem }
+nav a { font-weight: 650; font-size: .94rem; text-decoration: none }
+nav a:hover { text-decoration: underline }
+.hero { background: #dcefe5; border-bottom: 1px solid var(--line) }
+.intro { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 2rem; padding-block: clamp(2.5rem, 8vw, 6rem) }
+h1,h2 { font-family: Georgia, serif; font-weight: normal; line-height: 1.08; margin: 0 0 1.1rem; letter-spacing: -.035em }
+h1 { font-size: clamp(3.35rem, 9vw, 7rem) }
+h2 { font-size: clamp(2.1rem, 5vw, 3.65rem); max-width: 20ch }
+h3,h4 { line-height: 1.3; margin: 0 0 .6rem }
+h3 { font-size: 1.26rem }
+h4 { font-size: 1.06rem }
+p { margin: 0 0 1rem; max-width: 73ch }
+.eyebrow { color: var(--green); text-transform: uppercase; letter-spacing: .12em; font-size: .875rem; font-weight: 750 }
+.lead { font-size: 1.2rem; color: var(--dim); max-width: 37ch }
+.button { display: inline-block; margin-top: .55rem; background: #174e42; color: white; padding: .68rem 1.1rem; border-radius: .45rem; text-decoration: none; font-weight: 650 }
+.button:hover { background: #0e3930 }
+.hero-art { position: relative; display: grid; place-items: center; aspect-ratio: 1.18; border-radius: 48% 52% 42% 58%; background: radial-gradient(ellipse at 42% 38%, #4f8573, #143b34 70%); overflow: hidden }
+.cell { display: grid; place-items: center; width: 72%; aspect-ratio: 1; transform: rotate(-15deg); border: 2px solid #a2dac5; border-radius: 42% 58% 47% 53%; background: radial-gradient(ellipse at 56% 40%, #609e88, #215a4b); box-shadow: inset 0 0 0 .65rem #9ed5be61, 0 0 2.7rem #99dac263 }
+.nucleus { position: relative; width: 54%; aspect-ratio: 1.1; border-radius: 50%; background: radial-gradient(ellipse at 60% 35%, #b4e1b5, #589b74 80%); border: 2px solid #b1dbb3; box-shadow: 0 0 0 .45rem #3e765e; overflow: hidden }
+.nucleus span, .nucleus i, .nucleus b { position: absolute; inset: 20% 27%; border: .2rem solid #2d644e; border-radius: 65% 35% 50% 50%; transform: rotate(45deg) }
+.nucleus i { transform: rotate(117deg); inset: 31% 20% }
+.nucleus b { transform: rotate(-23deg); inset: 22% 37% }
+.course section { padding-block: clamp(2.3rem, 6vw, 4.65rem); border-bottom: 1px solid var(--line) }
+.grid { display: grid; gap: .85rem; margin-block: 1.3rem 1.65rem }
+.two, .examples { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+article, details { background: white; border: 1px solid var(--line); border-radius: .65rem; padding: 1.15rem }
+article p:last-child, details p:last-child { margin-bottom: 0 }
+.steps { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; padding: 0; gap: .45rem; margin-block: 1.4rem }
+.steps li { background: #e4f1ea; text-align: center; padding: .65rem .25rem; border-radius: .4rem; font-weight: 650 }
+aside { padding: .95rem 1.15rem; background: #e3f0e9; border-radius: 0 .45rem .45rem 0; border-left: 4px solid #45876d; max-width: 77ch }
+.bases { display: grid; gap: .35rem; color: var(--dim) }
+.bases code { display: inline-block; background: #e8f3ec; color: var(--ink); padding: .1rem .4rem; border-radius: .25rem }
+.demo { border: 1px solid var(--line); border-radius: .8rem; background: #fff; padding: clamp(.85rem, 3vw, 1.6rem); margin-block: 1.4rem }
+.controls { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center }
+.controls button { border: 1px solid #afd0c0; padding: .5rem .85rem; border-radius: .4rem; font: inherit; color: var(--ink); background: #edf6f1 }
+.controls button[aria-pressed="true"] { background: #174e42; color: white; border-color: #174e42 }
+canvas { display: block; width: min(100%, 600px); height: auto; margin: .55rem auto 0 }
+.caption { max-width: 65ch; margin-inline: auto; text-align: center }
+.note { color: var(--dim); font-size: .875rem; margin: 0 auto; text-align: center }
+details { margin-block: .6rem }
+summary { font-weight: 700 }
+details p { margin-top: .65rem }
+footer { border-top: 1px solid var(--line) }
+footer span { color: var(--dim) }
+@media (max-width: 620px) {
+  .intro, .two, .examples { grid-template-columns: 1fr }
+  .hero-art { width: min(100%, 320px); justify-self: center }
+  .steps { display: flex; flex-wrap: wrap }
+  .steps li { padding-inline: .65rem }
+}
+.sommaire { display: flex; flex-wrap: wrap; gap: .55rem; padding-block: 1.4rem; border-bottom: 1px solid var(--line) }
+.sommaire a { display: inline-block; border: 1px solid var(--line); background: white; border-radius: .4rem; padding: .36rem .7rem; font-size: .92rem }
+.organites { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%, 16rem),1fr)); gap: .75rem; margin-block: 1.3rem }
+.organites div { background: white; border: 1px solid var(--line); padding: .85rem 1rem; border-radius: .5rem }
+.organites dt { font-weight: 750 }
+.organites dd { margin: .25rem 0 0 }
+.gallery { grid-template-columns: repeat(auto-fit,minmax(min(100%, 16rem),1fr)); align-items: start }
+.infographie { margin: 1rem 0; max-width: 46rem; border: 1px solid var(--line); background: white; border-radius: .6rem; overflow: hidden }
+.gallery .infographie { margin: 0 }
+.infographie a { display: block }
+.infographie img { display: block; width: 100%; aspect-ratio: 4/3; object-fit: contain; background: #e9f2ee }
+.infographie figcaption { padding: .5rem .85rem; font-weight: 650 }
+.infographie span { font-size: .875rem; color: var(--dim); font-weight: normal }
+.timeline { padding-left: 1.3rem; max-width: 80ch }
+.timeline li { margin-block: .6rem }
+.table-wrap { overflow-x: auto; margin-block: 1rem }
+table { border-collapse: collapse; width: 100%; background: white }
+th, td { padding: .65rem .8rem; border: 1px solid var(--line); text-align: left; vertical-align: top }
+thead th { background: #e3f0e9 }
+
+</style>
+
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="#accueil">Connaissances</a><nav aria-label="Sommaire"><a href="#anatomie">Cellule</a><a href="#energie">Énergie</a><a href="#adn">ADN</a><a href="#proteines">Protéines</a><a href="#mitose">Division</a><a href="#mutations">Mutations</a></nav></div></header>
+<main id="accueil">
+<section class="hero"><div class="wrap intro">
+<div><p class="eyebrow">Biologie humaine</p><h1>Cellule et<br>génétique</h1><p class="lead">Explore la cellule humaine, de ses organites à l’expression des gènes, puis découvre comment elle se nourrit, communique, se divise et se renouvelle.</p><a class="button" href="#anatomie">Commencer le cours</a></div>
+<div class="hero-art" aria-hidden="true"><div class="cell"><div class="nucleus"><span></span><i></i><b></b></div></div></div>
+</div></section>
+<div class="wrap course">
+
+<nav class="sommaire" aria-label="Chapitres">
+<a href="#anatomie">Anatomie et organites</a><a href="#membrane">Membrane et transports</a><a href="#energie">Énergie et métabolisme</a><a href="#signal">Communication</a><a href="#adn">ADN et gènes</a><a href="#proteines">Fabrication des protéines</a><a href="#specialisation">Spécialisation</a><a href="#mitose">Cycle et mitose</a><a href="#heredite">Méiose et hérédité</a><a href="#mutations">Vieillissement et cancer</a><a href="#revision">Révision</a><a href="#glossaire">Glossaire</a><a href="#sources">Sources</a>
+</nav>
+<section id="anatomie">
+<p class="eyebrow">Organisation</p><h2>À l’intérieur d’une cellule</h2>
+<p>Une cellule est une unité vivante entourée d’une membrane. Le <strong>cytoplasme</strong> comprend le cytosol, le liquide à l’intérieur de la cellule, et les structures qu’il contient en dehors du noyau. Les organites et autres structures se partagent les tâches de production, de transport, de recyclage et de mouvement.</p>
+<dl class="organites">
+<div><dt>Noyau et nucléole</dt><dd>Le noyau abrite la majeure partie de l’ADN. Le nucléole participe à l’assemblage des sous-unités des ribosomes.</dd></div>
+<div><dt>Ribosomes et réticulum rugueux</dt><dd>Les ribosomes assemblent les protéines. Ceux associés au réticulum rugueux produisent notamment des protéines destinées à être sécrétées, intégrées à une membrane ou envoyées vers des organites du système endomembranaire.</dd></div>
+<div><dt>Réticulum lisse</dt><dd>Il fabrique des lipides et participe au stockage du calcium dans certaines cellules, notamment les fibres musculaires.</dd></div>
+<div><dt>Appareil de Golgi et vésicules</dt><dd>Le Golgi modifie, trie et dirige des protéines et des lipides. Les vésicules transportent leur contenu entre compartiments ou vers la membrane.</dd></div>
+<div><dt>Mitochondries</dt><dd>Elles produisent une grande partie de l’ATP dans de nombreuses cellules et possèdent leur propre petit génome.</dd></div>
+<div><dt>Lysosomes et peroxysomes</dt><dd>Les lysosomes dégradent des matériaux absorbés et des composants cellulaires usés. Les peroxysomes participent à la dégradation de certains acides gras et au traitement du peroxyde d’hydrogène.</dd></div>
+<div><dt>Cytosquelette</dt><dd>Les filaments d’actine, les microtubules et les filaments intermédiaires contribuent à la forme, à la solidité, au transport interne et à la division. Le fuseau de division est constitué de microtubules.</dd></div>
+<div><dt>Membrane plasmique</dt><dd>Une double couche de lipides délimite la cellule. Des protéines assurent notamment des fonctions de transport, d’adhérence et de réception des signaux.</dd></div>
+</dl>
+<details><summary>Cellule animale, végétale et bactérie</summary><p>Les cellules animales et végétales sont eucaryotes. Les cellules végétales ont en général une paroi et une grande vacuole, et les cellules photosynthétiques ont des chloroplastes. Les bactéries possèdent une membrane, de l’ADN et des ribosomes, avec un ADN situé dans une région appelée nucléoïde, sans noyau entouré d’une membrane.</p></details>
+<details><summary>Que peut-on voir au microscope ?</summary><p>Le microscope optique permet d’observer la forme de nombreuses cellules et, avec des préparations adaptées, le noyau ou des chromosomes condensés. La fluorescence permet de repérer des structures marquées. Le microscope électronique révèle des détails plus fins, comme l’organisation interne de certains organites.</p></details>
+</section>
+<section id="membrane">
+<p class="eyebrow">Échanges</p><h2>Ce qui entre et sort</h2>
+<p>La cellule maintient des concentrations différentes de part et d’autre de sa membrane. Ces gradients aident à régler son volume, à absorber des nutriments et à produire des signaux électriques.</p>
+<div class="grid two">
+<article><h3>Diffusion et osmose</h3><p>De petites molécules comme l’oxygène diffusent à travers la bicouche. Des canaux et transporteurs permettent la diffusion facilitée d’autres substances suivant leur gradient. L’osmose est le déplacement net de l’eau à travers une membrane sélective.</p></article>
+<article><h3>Transport actif et vésicules</h3><p>La pompe sodium-potassium utilise l’ATP pour maintenir des gradients d’ions. Certains transporteurs utilisent ensuite l’énergie de ces gradients. L’endocytose fait entrer des matériaux dans des vésicules. L’exocytose libère leur contenu vers l’extérieur.</p></article>
+</div>
+<aside>Exemple dans le pancréas. Quand une cellule bêta est stimulée par une hausse du glucose, une série d’événements électriques augmente l’entrée du calcium et déclenche la fusion de vésicules d’insuline avec la membrane.</aside>
+</section>
+<section id="energie">
+<p class="eyebrow">Métabolisme</p><h2>D’où vient l’énergie cellulaire ?</h2>
+<p>Le métabolisme regroupe les réactions chimiques de la cellule. Le catabolisme dégrade des molécules et rend de l’énergie disponible. L’anabolisme utilise des ressources et de l’énergie pour fabriquer des molécules. Les enzymes accélèrent ces réactions. L’ATP fournit de l’énergie utilisable pour la contraction musculaire, le transport actif et de nombreuses synthèses.</p>
+<ol class="timeline">
+<li><strong>Glycolyse, dans le cytosol.</strong> Le glucose est dégradé en pyruvate avec une petite production directe d’ATP.</li>
+<li><strong>Oxydation du pyruvate et cycle de Krebs, dans les mitochondries.</strong> Des réactions libèrent du CO₂ et chargent des transporteurs d’électrons comme le NADH.</li>
+<li><strong>Chaîne respiratoire, sur la membrane interne mitochondriale.</strong> Le transfert d’électrons vers l’oxygène contribue à établir un gradient de protons. L’ATP synthase utilise ce gradient pour produire de l’ATP.</li>
+</ol>
+<p>La glycolyse peut se poursuivre lorsque la régénération du NAD⁺ passe par la formation de lactate. Les globules rouges matures, dépourvus de mitochondries, tirent ainsi leur ATP de la glycolyse. Les acides gras peuvent également alimenter la respiration dans les cellules capables de les oxyder.</p>
+</section>
+<section id="signal">
+<p class="eyebrow">Communication</p><h2>Comment les cellules se coordonnent</h2>
+<p>Une molécule signal se fixe à un récepteur adapté, à la surface ou à l’intérieur de la cellule cible. Cette reconnaissance transmet une information qui peut modifier rapidement une enzyme ou, sur une durée plus longue, changer les gènes que la cellule exprime.</p>
+<div class="grid two">
+<article><h3>Près ou loin</h3><p>Une cellule peut agir sur ses voisines par des signaux locaux, communiquer par contact ou atteindre des cibles éloignées grâce à une hormone véhiculée par le sang. Les neurones transmettent notamment des signaux aux synapses.</p></article>
+<article><h3>Le cas de l’insuline</h3><p>L’insuline se lie à son récepteur. Dans le muscle et le tissu adipeux, elle favorise l’arrivée de transporteurs GLUT4 à la membrane, ce qui facilite l’entrée du glucose. Elle agit également sur le foie en modulant son utilisation et son stockage du glucose.</p></article>
+</div>
+<p>Les cellules d’un tissu sont également reliées par des jonctions. La matrice extracellulaire, faite entre autres de collagène, les soutient et influence leur comportement. Lors d’une cicatrisation, cellules immunitaires, fibroblastes et cellules de l’épiderme coordonnent réparation et remodelage.</p>
+</section>
+
+<section id="adn"><p class="eyebrow">Information génétique</p><h2>De la cellule au gène</h2>
+<p>Le noyau contient l’essentiel de l’ADN d’une cellule humaine. Cet ADN est associé à des protéines et organisé en chromosomes. La plupart des cellules humaines nucléées possèdent 46 chromosomes répartis en 23 paires.</p>
+<ol class="steps"><li>Cellule</li><li>Noyau</li><li>Chromosome</li><li>ADN</li><li>Gène</li></ol>
+<p>L’ADN utilise quatre bases, A, T, C et G. Un <strong>gène</strong> est une portion d’ADN qui permet de produire un ARN. Pour de nombreux gènes, cet ARN sert ensuite à fabriquer une protéine.</p>
+<figure class="infographie"><figcaption><a href="https://chatgpt.com/library?file_id=libfile_03ffb3c918e48191bf680f6211e8c76e&account_id=personal" target="_blank" rel="noopener">De la cellule au gène</a> <span>· Illustration originale</span></figcaption></figure>
+<aside><strong>Même bibliothèque, recettes différentes.</strong> Une cellule du muscle et une cellule du pancréas ont globalement le même ADN. Elles activent des gènes différents selon leur spécialisation et les signaux qu’elles reçoivent.</aside>
+</section>
+<section id="proteines"><p class="eyebrow">Expression des gènes</p><h2>Comment une protéine est fabriquée</h2>
+<div class="grid two"><article><h3>Transcription</h3><p>Une enzyme lit le brin matrice du gène et fabrique un ARN messager complémentaire. Dans l’ARN, l’uracile (U) remplace la thymine (T) dans l’alphabet.</p><div class="bases"><div>ADN matrice <code>3′ TAC GGA CTT 5′</code></div><div>ARN messager <code>5′ AUG CCU GAA 3′</code></div></div></article>
+<article><h3>Traduction</h3><p>Le ribosome lit l’ARN messager par groupes de trois bases, les <strong>codons</strong>. Des ARN de transfert apportent les acides aminés correspondants. La chaîne obtenue se replie et peut être modifiée ou s’assembler avec d’autres chaînes.</p></article></div>
+
+<h3>De la copie du gène à l’adresse de livraison</h3>
+<p>Chez les eucaryotes, les ARN messagers sont généralement maturés avant de quitter le noyau. L’épissage retire les introns du pré-ARN messager et réunit les exons retenus. L’épissage alternatif peut produire plusieurs ARN à partir d’un même gène. Une fois la protéine traduite, des signaux portés par sa séquence peuvent l’orienter vers un compartiment précis.</p>
+<div class="grid gallery"><figure class="infographie"><figcaption><a href="https://chatgpt.com/library?file_id=libfile_eb7214ad8c688191ab2e25224219413a&account_id=personal" target="_blank" rel="noopener">Du gène à l’ARN messager</a> <span>· Illustration originale</span></figcaption></figure><figure class="infographie"><figcaption><a href="https://chatgpt.com/library?file_id=libfile_db5ecb0f4ab48191811219a5452cd657&account_id=personal" target="_blank" rel="noopener">De l’ADN à la protéine</a> <span>· Illustration originale</span></figcaption></figure></div>
+<h3>Que deviennent les protéines ?</h3>
+<div class="grid examples">
+<article><h4>Cheveu · Kératines</h4><p>Dans le follicule, des cellules accumulent des kératines, perdent leurs organites et meurent. Elles forment ainsi la tige visible du cheveu.</p></article>
+<article><h4>Muscle · Actine et myosine</h4><p>Une fibre musculaire squelettique est une très grande cellule. À l’intérieur, la myosine entraîne le glissement des filaments d’actine et permet la contraction.</p></article>
+<article><h4>Pancréas · Insuline</h4><p>Les cellules bêta libèrent l’insuline dans le sang. Cette hormone transmet un signal à d’autres cellules et participe à la régulation du glucose.</p></article>
+<article><h4>Peau et os · Collagène</h4><p>Certaines cellules exportent du collagène pour former un réseau de soutien. Dans l’os, les ostéoblastes fabriquent une matrice qui se minéralise.</p></article>
+</div>
+<div class="grid gallery"><figure class="infographie"><figcaption><a href="https://chatgpt.com/library?file_id=libfile_ea259205d2a88191af691a9d3467c2c4&account_id=personal" target="_blank" rel="noopener">Formation d’un cheveu</a> <span>· Illustration originale</span></figcaption></figure><figure class="infographie"><figcaption><a href="https://chatgpt.com/library?file_id=libfile_b5a74e7a7ff88191aac2a1c882b9062f&account_id=personal" target="_blank" rel="noopener">Contraction musculaire</a> <span>· Illustration originale</span></figcaption></figure><figure class="infographie"><figcaption><a href="https://chatgpt.com/library?file_id=libfile_ce71a0e873848191876801708415f456&account_id=personal" target="_blank" rel="noopener">Du gène à l’action de l’insuline</a> <span>· Illustration originale</span></figcaption></figure></div>
+<aside>Une protéine peut agir comme un petit outil, transmettre un signal ou servir de matériau.</aside>
+</section>
+
+<section id="specialisation">
+<p class="eyebrow">Différenciation</p><h2>Comment plusieurs gènes travaillent ensemble</h2>
+<p>Une cellule se spécialise en activant certains programmes génétiques. Des facteurs de transcription régulent la lecture de groupes de gènes. L’organisation de la chromatine et certaines marques chimiques influencent l’accès à l’ADN. Des signaux reçus au cours du développement entretiennent ou modifient ces programmes.</p>
+<h3>Pilosité et follicule</h3>
+<p>Le cheveu pousse grâce aux cellules de la matrice du follicule. En se divisant et en se différenciant, elles fabriquent différentes kératines et des protéines associées, puis construisent ensemble la tige pilaire. Des mélanocytes lui apportent des pigments. Les cellules du follicule et les tissus voisins échangent des signaux qui régulent les phases de croissance, de régression et de repos.</p>
+<p>Les androgènes influencent certains follicules selon la région du corps et la sensibilité de leurs cellules. Leur action implique entre autres la production locale d’hormones, la présence de récepteurs et la réponse des gènes à ces signaux. C’est l’une des raisons pour lesquelles les mêmes hormones peuvent stimuler la barbe et contribuer à la miniaturisation de certains follicules du cuir chevelu chez des personnes prédisposées.</p>
+<h3>De la cellule souche au tissu</h3>
+<p>Les cellules souches combinent capacité de renouvellement et capacité de donner des descendants spécialisés. Dans la moelle osseuse, les cellules souches hématopoïétiques sont à l’origine de plusieurs lignées sanguines. Les tissus diffèrent par leur rythme de renouvellement et leur capacité à se réparer.</p>
+</section>
+
+<section id="mitose"><p class="eyebrow">Division cellulaire</p><h2>Du chromosome diffus au chromosome condensé</h2>
+<p>Entre les divisions, l’ADN est surtout sous forme de chromatine relativement décondensée. La cellule peut alors utiliser ses gènes. Elle copie son ADN avant la mitose, puis les chromosomes se condensent et deviennent discernables au microscope.</p>
+
+<ul class="timeline">
+<li><strong>G1.</strong> La cellule accomplit ses fonctions, croît et répond aux signaux. Certaines cellules restent dans un état durable ou réversible hors du cycle, appelé G0.</li>
+<li><strong>S puis G2.</strong> L’ADN est répliqué en phase S. En G2, la cellule se prépare à la division et vérifie l’état de son ADN.</li>
+<li><strong>Mitose.</strong> Les chromosomes se condensent en prophase. Après la désorganisation de l’enveloppe nucléaire, le fuseau capture les chromosomes, qui s’alignent en métaphase. Les chromatides sœurs se séparent en anaphase et les noyaux se reforment en télophase.</li>
+<li><strong>Cytocinèse.</strong> Le cytoplasme se sépare pour former deux cellules filles. Les cellules ainsi produites participent notamment à la croissance, au renouvellement des tissus et à la cicatrisation.</li>
+</ul>
+
+<div class="demo">
+<div class="controls" role="group" aria-label="Étapes de la division cellulaire">
+<button type="button" aria-pressed="true" data-stage="0">Interphase</button><button type="button" aria-pressed="false" data-stage="1">Condensation</button><button type="button" aria-pressed="false" data-stage="2">Séparation</button><button type="button" aria-pressed="false" data-stage="3">Cellules filles</button>
+</div>
+<canvas id="figure" width="600" height="270" aria-hidden="true"></canvas>
+<div class="caption" aria-live="polite"><h3 id="stage-title">Chromatine décondensée</h3><p id="stage-text">Dans le noyau, la chromatine est relativement décondensée. L’ADN est copié pendant l’interphase, avant le début de la mitose.</p></div>
+<p class="note">Schéma simplifié avec trois chromosomes représentés. Tailles et formes schématiques.</p>
+</div>
+<div class="grid gallery"><figure class="infographie"><figcaption><a href="https://chatgpt.com/library?file_id=libfile_cc5494dbe5388191b6c6e1133d1d2932&account_id=personal" target="_blank" rel="noopener">Du chromosome diffus au chromosome condensé</a> <span>· Illustration originale</span></figcaption></figure><figure class="infographie"><figcaption><a href="https://chatgpt.com/library?file_id=libfile_27cb29fff3dc8191923a618502486318&account_id=personal" target="_blank" rel="noopener">La multiplication des cellules</a> <span>· Illustration originale</span></figcaption></figure></div>
+<aside><strong>Pourquoi un X ?</strong> Un chromosome dupliqué et condensé peut prendre cette forme parce que ses deux chromatides sœurs sont attachées au centromère. En se séparant, chacune devient un chromosome à part entière, qui peut ressembler à un bâtonnet. Après la division, chaque cellule fille reçoit normalement 46 chromosomes si la cellule de départ en avait 46.</aside>
+</section>
+
+<section id="heredite">
+<p class="eyebrow">Reproduction</p><h2>Méiose, fécondation et hérédité</h2>
+<p>La méiose commence par une copie de l’ADN, suivie de deux divisions. En méiose I, les chromosomes homologues hérités des deux parents s’apparient, peuvent échanger des segments et sont séparés. En méiose II, ce sont leurs chromatides sœurs qui se séparent. Chez l’humain, les gamètes possèdent normalement 23 chromosomes. La fécondation réunit deux jeux et restaure habituellement les 46 chromosomes.</p>
+<div class="table-wrap"><table><thead><tr><th>À comparer</th><th>Mitose</th><th>Méiose</th></tr></thead><tbody><tr><th scope="row">Rôle</th><td>Croissance et renouvellement</td><td>Formation des gamètes</td></tr><tr><th scope="row">Divisions après réplication</th><td>Une</td><td>Deux</td></tr><tr><th scope="row">Nombre de chromosomes chez l’humain</th><td>46 par cellule fille, typiquement</td><td>23 par gamète, typiquement</td></tr><tr><th scope="row">Diversité génétique</th><td>Copie et distribution du génome</td><td>Recombinaison et répartition des chromosomes parentaux</td></tr></tbody></table></div>
+<p>Les <strong>allèles</strong> sont des versions d’un même gène. Pour un caractère mendélien simple, un allèle dominant peut s’exprimer en un seul exemplaire, tandis qu’un allèle récessif peut nécessiter deux exemplaires. De nombreux caractères, comme la pilosité, dépendent de plusieurs gènes ainsi que du développement, des hormones et du milieu.</p>
+</section>
+
+<section id="mutations"><p class="eyebrow">Transmission et santé</p><h2>Mutations, vieillissement et cancer</h2>
+<p>Une mutation est un changement dans la séquence de l’ADN. Beaucoup de changements ont peu ou pas d’effet. Les cellules disposent de mécanismes qui réparent certaines lésions de l’ADN et de points de contrôle qui peuvent freiner la division en cas de problème.</p>
+<div class="grid two">
+<article><h3>Mutation somatique</h3><p>Elle apparaît dans une cellule du corps et peut être transmise à ses cellules filles lors des divisions. Elle n’est généralement pas transmise aux enfants.</p></article>
+<article><h3>Mutation germinale</h3><p>Elle concerne les cellules à l’origine des ovules ou des spermatozoïdes. Elle peut être transmise à un enfant et se retrouver dans les cellules issues de l’œuf fécondé.</p></article>
+</div>
+<p>Avec l’âge, des altérations peuvent s’accumuler. Certaines cellules vieillissantes cessent de se diviser. Dans un cancer, des altérations peuvent au contraire permettre aux cellules de continuer à proliférer malgré les signaux qui devraient freiner leur division.</p>
+
+<dl class="organites">
+<div><dt>Sénescence</dt><dd>La cellule reste vivante mais cesse durablement de se diviser et peut modifier les signaux qu’elle envoie à son voisinage.</dd></div>
+<div><dt>Apoptose</dt><dd>La cellule active une mort programmée. Ce mécanisme participe au développement et à l’élimination de certaines cellules endommagées.</dd></div>
+<div><dt>Dégénérescence cellulaire</dt><dd>La cellule perd progressivement certaines de ses fonctions ou subit des dommages. Le processus varie selon le tissu, la cause et le contexte.</dd></div>
+<div><dt>Prolifération tumorale</dt><dd>Une lignée de cellules peut accumuler des altérations qui favorisent sa multiplication ou sa survie. Une tumeur maligne peut envahir les tissus et parfois former des métastases. Certaines leucémies touchent le sang et la moelle sans former de masse solide typique.</dd></div>
+</dl>
+<p>Les points de contrôle examinent notamment l’intégrité de l’ADN et l’attachement des chromosomes au fuseau avant leur séparation. Certains gènes favorisent normalement la croissance, d’autres la freinent ou contribuent à la réparation. Lorsque plusieurs mécanismes sont perturbés, une lignée de cellules peut échapper à ces contrôles.</p>
+<div class="grid gallery"><figure class="infographie"><figcaption><a href="https://chatgpt.com/library?file_id=libfile_3d3d1e5ecffc81918d0f994c4f541263&account_id=personal" target="_blank" rel="noopener">Mitose et cancer</a> <span>· Illustration originale</span></figcaption></figure><figure class="infographie"><figcaption><a href="https://chatgpt.com/library?file_id=libfile_920cc876e92c8191af408c14aec197c1&account_id=personal" target="_blank" rel="noopener">Division régulée et division dérégulée</a> <span>· Illustration originale</span></figcaption></figure></div>
+<details><summary>Un exemple dans certaines leucémies</summary><p>Dans la leucémie myéloïde chronique, un échange de segments entre deux chromosomes peut former le gène de fusion <strong>BCR::ABL1</strong>. La protéine produite envoie un signal de croissance continu aux cellules concernées.</p><a href="https://www.cancer.gov/types/leukemia/patient/cml-treatment-pdq">National Cancer Institute · Leucémie myéloïde chronique</a></details>
+<details><summary>BRCA et la différence entre risque et certitude</summary><p>BRCA1 et BRCA2 participent à la réparation de l’ADN. Certains variants héréditaires perturbent cette fonction et augmentent le risque de certains cancers. La présence d’un variant doit être interprétée selon son effet et une augmentation du risque ne prédit pas à elle seule le devenir d’une personne.</p><a href="https://www.cancer.gov/about-cancer/causes-prevention/genetics/brca-fact-sheet">National Cancer Institute · BRCA1 et BRCA2</a></details>
+</section>
+
+<section id="synthese">
+<p class="eyebrow">Mise en pratique</p><h2>Suivre le fonctionnement d’une cellule de bout en bout</h2>
+<p>Après un repas, l’augmentation du glucose est détectée par les cellules bêta du pancréas. Elles augmentent leur sécrétion d’insuline. Cette hormone a été fabriquée en lisant un gène, puis en traduisant l’ARN messager sur des ribosomes associés au réticulum. La protéine suit le circuit de sécrétion, mûrit dans les granules et est libérée dans le sang. Les cellules musculaires répondent au signal en facilitant l’entrée du glucose. Elles peuvent en stocker une partie ou l’utiliser pour fabriquer de l’ATP. Cet ATP est utilisé par exemple lors de la contraction.</p>
+<aside>Le même exemple relie ADN, organites,membrane, communication, énergie et fonction du tissu.</aside>
+</section>
+
+<section id="revision"><p class="eyebrow">Révision</p><h2>Questions de révision</h2>
+<details><summary>Pourquoi les cellules du muscle et du pancréas fabriquent-elles des protéines différentes ?</summary><p>Elles activent des ensembles différents de gènes, selon leur spécialisation et les signaux reçus.</p></details>
+<details><summary>À quel moment un chromosome peut-il ressembler à un X ?</summary><p>Pendant la mitose, après la condensation du chromosome déjà dupliqué et avant la séparation de ses chromatides sœurs.</p></details>
+<details><summary>Quelle différence entre la transcription et la réplication ?</summary><p>La transcription produit un ARN à partir d’un segment d’ADN. La réplication copie l’ADN avant la division cellulaire.</p></details>
+</section>
+
+<section id="glossaire"><p class="eyebrow">Repères</p><h2>Glossaire</h2>
+<dl class="organites">
+<div><dt>Génome</dt><dd>Ensemble de l’information génétique d’un organisme ou d’une cellule.</dd></div>
+<div><dt>Chromatine</dt><dd>ADN associé à des protéines, dont les histones. Son degré de compaction varie.</dd></div>
+<div><dt>Chromatides sœurs</dt><dd>Les deux copies d’un chromosome répliqué, attachées jusqu’à leur séparation.</dd></div>
+<div><dt>ARN messager</dt><dd>Copie transitoire utilisée par les ribosomes pour déterminer l’ordre des acides aminés.</dd></div>
+<div><dt>Enzyme</dt><dd>Molécule, souvent une protéine, qui accélère une réaction chimique.</dd></div>
+<div><dt>Phénotype</dt><dd>Caractères observables issus de l’expression des gènes et de l’influence de l’environnement.</dd></div>
+</dl></section>
+<section id="sources"><p class="eyebrow">Références</p><h2>Sources pour approfondir</h2>
+<ul>
+<li><a href="https://openstax.org/books/biology-2e/pages/4-introduction">OpenStax · Structure cellulaire</a></li>
+<li><a href="https://openstax.org/books/biology-2e/pages/5-introduction">OpenStax · Membranes et transports</a></li>
+<li><a href="https://openstax.org/books/biology-2e/pages/7-introduction">OpenStax · Respiration cellulaire</a></li>
+<li><a href="https://openstax.org/books/biology-2e/pages/9-introduction">OpenStax · Communication cellulaire</a></li>
+<li><a href="https://openstax.org/books/biology-2e/pages/10-introduction">OpenStax · Reproduction cellulaire</a></li>
+<li><a href="https://openstax.org/books/biology-2e/pages/11-introduction">OpenStax · Méiose</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/23016593/">Inui et Itami · Action des androgènes sur le follicule humain</a></li>
+<li><a href="https://www.cancer.gov/about-cancer/understanding/what-is-cancer">National Cancer Institute · Comprendre le cancer</a></li>
+</ul>
+<p>Les illustrations reprises de « Cellule et Génétique » sont des schémas pédagogiques. Le texte du cours précise les étapes et les limites de ces représentations.</p>
+</section>
+
+</div></main>
+<footer><div class="wrap"><a href="#accueil">Connaissances</a><span>Cellule et génétique</span></div></footer>
+<script>
+const figure = document.querySelector('#figure');
+const pen = figure.getContext('2d');
+const buttons = [...document.querySelectorAll('[data-stage]')];
+const colors = ['#19745D', '#594483', '#AB482C'];
+const stages = [
+  ['Chromatine décondensée', 'Dans le noyau, la chromatine est relativement décondensée. L’ADN est copié pendant l’interphase, avant le début de la mitose.'],
+  ['Des chromosomes en X', 'L’ADN dupliqué se compacte. Les deux chromatides sœurs de chaque chromosome restent attachées au centromère.'],
+  ['Les chromatides se séparent', 'Les chromatides sœurs migrent vers les pôles opposés de la cellule. Chacune forme désormais un chromosome individuel, représenté ici par un bâtonnet.'],
+  ['Deux cellules filles', 'Deux noyaux se reforment et l’ADN se décondense. Après la séparation du cytoplasme, chaque cellule fille possède un jeu complet de chromosomes.'],
+];
+
+function ellipse(x, y, rx, ry, fill, stroke) {
+  pen.beginPath();
+  pen.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+  pen.fillStyle = fill;
+  pen.fill();
+  pen.strokeStyle = stroke;
+  pen.lineWidth = 2;
+  pen.stroke();
+}
+
+function chromosome(x, y, color, shape) {
+  pen.strokeStyle = color;
+  pen.lineWidth = 6;
+  pen.lineCap = 'round';
+  pen.beginPath();
+  if (shape === 'chromatin') {
+    pen.moveTo(x - 15, y - 10);
+    pen.bezierCurveTo(x + 21, y - 27, x + 24, y + 9, x, y + 4);
+    pen.bezierCurveTo(x - 20, y, x + 10, y + 32, x + 16, y + 13);
+    pen.lineWidth = 3;
+  } else {
+    pen.moveTo(x - 10, y - 20);
+    pen.lineTo(x + 10, y + 20);
+    if (shape === 'X') {
+      pen.moveTo(x + 10, y - 20);
+      pen.lineTo(x - 10, y + 20);
+    }
+  }
+  pen.stroke();
+  if (shape === 'X') {
+    pen.beginPath();
+    pen.arc(x, y, 3.5, 0, Math.PI * 2);
+    pen.fillStyle = '#172d2a';
+    pen.fill();
+  }
+}
+
+function showStage(index) {
+  buttons.forEach((button, position) => button.setAttribute('aria-pressed', String(position === index)));
+  const [title, description] = stages[index];
+  document.querySelector('#stage-title').textContent = title;
+  document.querySelector('#stage-text').textContent = description;
+  pen.clearRect(0, 0, figure.width, figure.height);
+  const centers = index === 3 ? [178, 422] : [300];
+  centers.forEach(x => {
+    ellipse(x, 135, index === 1 || index === 2 ? 152 : 108, 94, '#E7F5EF', '#679D8B');
+    if (index === 0 || index === 3) {
+      ellipse(x, 135, 77, 62, '#F7FCF9', '#92B7A9');
+      colors.forEach((color, i) => chromosome(x + (i - 1) * 40, i === 1 ? 155 : 109, color, 'chromatin'));
+    }
+  });
+  if (index === 1) {
+    colors.forEach((color, i) => chromosome(245 + i * 55, 135, color, 'X'));
+  }
+  if (index === 2) {
+    [226, 374].forEach(x => {
+      colors.forEach((color, i) => chromosome(x, 84 + i * 50, color, 'rod'));
+    });
+  }
+}
+
+buttons.forEach((button, index) => button.addEventListener('click', () => showStage(index)));
+showStage(0);
+
+</script>
+</body></html>
