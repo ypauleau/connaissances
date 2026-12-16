@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hérédité, BRCA1 et BRCA2 | Connaissances</title>
+<meta name="description" content="Comprendre la transmission des variants BRCA1 et BRCA2 et leur effet sur le risque de cancer.">
+<style>
+:root { color-scheme: light; font: 100%/1.65 system-ui,sans-serif; color: #122c2a; background: #f5faf7; --green: #1c6350; --line: #cbded6; --muted: #435b55; }
+* { box-sizing: border-box }
+body { margin: 0 }
+.wrap { width: min(940px,calc(100% - 2rem)); margin-inline: auto }
+a { color: var(--green); text-underline-offset: .22em }
+:focus-visible { outline: 3px solid #ad4b29; outline-offset: 4px }
+header { background: white; border-bottom: 1px solid var(--line) }
+header .wrap { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .6rem; padding-block: .9rem }
+.brand { font: bold 1.4rem Georgia,serif; text-decoration: none }
+.hero { background: #dcefe5; padding-block: clamp(2.4rem,8vw,5rem) }
+h1,h2 { font: normal clamp(2rem,5vw,3.3rem)/1.08 Georgia,serif; letter-spacing: -.025em; margin: 0 0 1rem }
+h1 { font-size: clamp(2.8rem,8vw,5.25rem); max-width: 15ch }
+h3 { line-height: 1.25; margin: 0 0 .45rem }
+p { max-width: 75ch; margin: 0 0 1rem }
+.lead { font-size: 1.18rem; max-width: 56ch }
+nav { display: flex; gap: .5rem 1.25rem; flex-wrap: wrap; margin-top: 1.25rem }
+nav a { font-weight: 650 }
+section.panel { padding-block: 2rem; border-bottom: 1px solid var(--line) }
+figure { margin: 1.2rem 0; padding: 1rem; border: 1px solid var(--line); background: white; border-radius: .65rem }
+figcaption { margin-top: .8rem; color: var(--muted) }
+.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .75rem }
+.card { background: #edf6f1; padding: .8rem; border-radius: .5rem }
+.card p:last-child { margin-bottom: 0 }
+.parent { margin: 0 auto .8rem; max-width: 26rem; text-align: center }
+.variant { background: #f8e5d7; color: #71341f }
+.outcome { border-top: 3px solid #4d876f }
+.outcome.variant { border-color: #b25e3e }
+.outcome strong { display: block; font-size: 1.65rem; line-height: 1.3 }
+.chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .45rem }
+.chip { border: 1px solid #94b5a5; background: white; padding: .15rem .4rem; border-radius: .3rem; font-size: .9rem }
+.chip.variant { border-color: #be896e; background: #f8e5d7 }
+.note { border-left: 4px solid #45876d; padding: .7rem .85rem; background: #e3f0e9 }
+.table-wrap { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; margin-top: 1rem }
+th,td { text-align: left; vertical-align: top; border: 1px solid var(--line); padding: .55rem .65rem }
+thead { background: #e3f0e9 }
+.bar-row { display: grid; grid-template-columns: minmax(8rem,13rem) minmax(3rem,1fr) 4.5rem; gap: .5rem; align-items: center; margin: .55rem 0 }
+.track { background: #e1ece6; border-radius: 1rem; height: .75rem }
+.track span { display: block; height: 100%; width: var(--value); border-radius: inherit; background: #247559 }
+.bar-row strong { text-align: right }
+details { padding: .7rem .85rem; border: 1px solid var(--line); border-radius: .4rem; margin-block: .5rem }
+summary { cursor: pointer; font-weight: 700 }
+details p { margin: .45rem 0 0 }
+footer { padding-block: 1.25rem }
+@media(max-width: 500px) { .bar-row{grid-template-columns: 1fr 4rem} .track{grid-row:2;grid-column:1/-1} th,td{padding:.35rem} }
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html">Connaissances</a><a href="index.html#heredite">Revenir au cours sur la cellule</a></div></header>
+<main>
+<div class="hero"><div class="wrap">
+<h1>Hérédité et risque de cancer</h1>
+<p class="lead">BRCA1 et BRCA2 participent à la réparation de l’ADN. Quand une personne hérite d’un variant pathogène de l’un de ces gènes, elle hérite d’une prédisposition à certains cancers.</p>
+<nav aria-label="Sommaire de la page"><a href="#transmission">Transmission</a><a href="#reparation">Réparation de l’ADN</a><a href="#risques">Comparer les risques</a><a href="#test">Test génétique</a></nav>
+</div></div>
+<div class="wrap">
+<section class="panel" id="transmission">
+<h2>Ce qu’un parent peut transmettre</h2>
+<p>Pour chacun des gènes BRCA1 et BRCA2, on hérite habituellement d’une copie de chaque parent. Lorsqu’un parent porte un variant pathogène sur une seule copie, chaque enfant a <strong>une chance sur deux</strong> de recevoir cette copie. La transmission peut venir du père comme de la mère et concerne filles et garçons.</p>
+<figure>
+<div class="card parent"><strong>Parent porteur</strong><div class="chips" style="justify-content:center"><span class="chip">Copie fonctionnelle</span><span class="chip variant">Copie avec variant pathogène</span></div></div>
+<div class="grid">
+<div class="card outcome"><strong>50 %</strong> L’enfant reçoit la copie fonctionnelle de ce parent.</div>
+<div class="card outcome variant"><strong>50 %</strong> L’enfant reçoit la copie avec le variant pathogène.</div>
+</div>
+<figcaption>Deux possibilités pour chaque grossesse, dans le cas où un seul parent porte le variant familial. Les transmissions sont indépendantes d’un enfant à l’autre.</figcaption>
+</figure>
+<p class="note"><strong>Deux probabilités différentes.</strong> Le 50 % concerne la transmission du variant familial. Le risque de développer un cancer chez une personne qui a hérité du variant dépend entre autres du gène concerné, du type de cancer et de l’âge.</p>
+</section>
+<section class="panel" id="reparation">
+<h2>Pourquoi le risque peut augmenter</h2>
+<p>Les protéines BRCA1 et BRCA2 aident la cellule à réparer certaines cassures de l’ADN. Une personne porteuse d’un variant héréditaire a souvent une deuxième copie encore fonctionnelle. Au cours de la vie, cette copie peut être perdue ou inactivée dans une cellule. Cela peut rendre la réparation moins efficace et favoriser l’accumulation d’altérations.</p>
+<figure><div class="grid">
+<div class="card"><h3>À la naissance</h3><div class="chips"><span class="chip">Copie fonctionnelle</span><span class="chip variant">Variant hérité</span></div></div>
+<div class="card"><h3>Plus tard, dans une cellule</h3><div class="chips"><span class="chip">Copie inactivée</span><span class="chip variant">Variant hérité</span></div></div>
+<div class="card"><h3>Conséquence possible</h3><p>La réparation de l’ADN devient moins efficace dans cette cellule. D’autres altérations peuvent contribuer à la formation d’un cancer.</p></div>
+</div><figcaption>Modèle simplifié des deux événements. Le premier est hérité. Le second est acquis dans une cellule du corps et concerne sa descendance cellulaire.</figcaption></figure>
+</section>
+<section class="panel" id="risques">
+<h2>De combien le risque augmente-t-il ?</h2>
+<p>Les chiffres ci-dessous sont des estimations <strong>sur la vie entière</strong> tirées des données synthétisées par le National Cancer Institute. Ils décrivent des groupes de personnes et varient selon les études et les populations.</p>
+<figure aria-label="Comparaison du risque de cancer du sein chez les femmes">
+<h3>Cancer du sein chez les femmes</h3>
+<div class="bar-row"><span>Population générale</span><div class="track" aria-hidden="true"><span style="--value:13%"></span></div><strong>~13 %</strong></div>
+<div class="bar-row"><span>Variant BRCA1 ou BRCA2</span><div class="track" aria-hidden="true"><span style="--value:60%"></span></div><strong>&gt;60 %</strong></div>
+<figcaption>Sur 100 femmes, environ 13 dans la population générale et plus de 60 parmi celles qui ont hérité d’un variant pathogène de BRCA1 ou BRCA2. La deuxième barre représente le seuil de 60 %.</figcaption>
+</figure>
+<div class="table-wrap"><table>
+<caption>Risque sur la vie entière chez les femmes d’après le National Cancer Institute</caption>
+<thead><tr><th scope="col">Cancer</th><th scope="col">Population générale</th><th scope="col">Variant BRCA1</th><th scope="col">Variant BRCA2</th></tr></thead>
+<tbody><tr><th scope="row">Sein</th><td>~13 %</td><td>&gt;60 %</td><td>&gt;60 %</td></tr><tr><th scope="row">Ovaire*</th><td>~1,1 %</td><td>39–58 %</td><td>13–29 %</td></tr></tbody>
+</table></div>
+<p>* Le NCI regroupe ici les cancers de l’ovaire, des trompes de Fallope et le cancer péritonéal primitif.</p>
+<p>Les variants pathogènes peuvent aussi augmenter le risque de cancer du pancréas. Chez les hommes, le risque de cancer du sein et celui de la prostate peuvent augmenter, particulièrement avec BRCA2. Ces associations expliquent pourquoi la branche paternelle compte aussi dans l’histoire familiale.</p>
+<p>La <strong>pénétrance</strong> décrit la proportion de personnes porteuses qui développent une maladie donnée à un âge donné ou sur leur vie entière. Elle est incomplète ici, car certaines personnes porteuses ne développeront jamais le cancer considéré.</p>
+</section>
+<section class="panel" id="test">
+<h2>Ce que dit un test génétique</h2>
+<div class="grid">
+<div class="card"><h3>Variant pathogène</h3><p>Le résultat identifie une prédisposition. L’équipe d’oncogénétique peut discuter du suivi, des options de prévention et des implications familiales.</p></div>
+<div class="card"><h3>Résultat négatif</h3><p>Sa portée dépend du contexte. Si le variant familial est connu et que le test l’exclut, la personne n’a pas hérité de ce variant. Si aucun variant familial n’était identifié, un résultat négatif peut laisser la question ouverte.</p></div>
+<div class="card"><h3>Variant de signification incertaine</h3><p>Les données disponibles ne suffisent pas à classer ce changement. Les décisions de prise en charge reposent sur les éléments cliniques et familiaux, en attendant une éventuelle reclassification.</p></div>
+</div>
+<details><summary>Un résultat BRCA dans une tumeur est-il transmissible ?</summary><p>Le variant détecté dans la tumeur peut être acquis dans les cellules tumorales ou être héréditaire. Une analyse constitutionnelle, souvent faite sur un prélèvement sanguin, peut aider à distinguer ces situations.</p></details>
+<details><summary>Plusieurs cancers dans une famille prouvent-ils qu’un variant BRCA est présent ?</summary><p>Le regroupement familial peut avoir plusieurs explications. Une consultation d’oncogénétique examine les types de cancers, les âges au diagnostic et les deux branches de la famille avant de décider si une analyse est indiquée.</p></details>
+</section>
+<section class="panel">
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.cancer.gov/about-cancer/causes-prevention/genetics/brca-fact-sheet">National Cancer Institute · BRCA, risques et tests génétiques</a></li>
+<li><a href="https://www.cancer.fr/personnes-malades/les-cancers/sein/comprendre-les-cancers-du-sein/developpement-des-cancers-du-sein/les-facteurs-de-risque/predispositions-genetiques">Institut national du cancer · Prédispositions génétiques</a></li>
+</ul>
+</section>
+</div>
+</main>
+<footer class="wrap"><a href="index.html">Connaissances</a></footer>
+</body>
+</html>
