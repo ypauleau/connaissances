@@ -62,6 +62,8 @@ aside { padding: .95rem 1.15rem; background: #e3f0e9; border-radius: 0 .45rem .4
 .controls { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center }
 .controls button { border: 1px solid #afd0c0; padding: .5rem .85rem; border-radius: .4rem; font: inherit; color: var(--ink); background: #edf6f1 }
 .controls button[aria-pressed="true"] { background: #174e42; color: white; border-color: #174e42 }
+html { scroll-behavior: smooth }
+section[id] { scroll-margin-top: 1rem }
 canvas { display: block; width: min(100%, 600px); height: auto; margin: .55rem auto 0 }
 .caption { max-width: 65ch; margin-inline: auto; text-align: center }
 .note { color: var(--dim); font-size: .875rem; margin: 0 auto; text-align: center }
@@ -109,7 +111,7 @@ thead th { background: #e3f0e9 }
 <div class="wrap course">
 
 <nav class="sommaire" aria-label="Chapitres">
-<a href="#anatomie">Anatomie et organites</a><a href="#membrane">Membrane et transports</a><a href="#energie">Énergie et métabolisme</a><a href="#signal">Communication</a><a href="#adn">ADN et gènes</a><a href="#proteines">Fabrication des protéines</a><a href="#specialisation">Spécialisation</a><a href="#mitose">Cycle et mitose</a><a href="#heredite">Méiose et hérédité</a><a href="#mutations">Vieillissement et cancer</a><a href="#revision">Révision</a><a href="#glossaire">Glossaire</a><a href="#sources">Sources</a>
+<a href="#anatomie">Anatomie et organites</a><a href="#membrane">Membrane et transports</a><a href="#energie">Énergie et métabolisme</a><a href="#signal">Communication</a><a href="#adn">ADN et gènes</a><a href="#proteines">Fabrication des protéines</a><a href="#specialisation">Spécialisation</a><a href="#mitose">Cycle et mitose</a><a href="#heredite">Méiose et hérédité</a><a href="#protection-adn">Réparation de l’ADN</a><a href="#formation-cancer">Formation d’un cancer</a><a href="#immunite">Immunité et cancer</a><a href="#mutations">Vieillissement et cancer</a><a href="#revision">Révision</a><a href="#glossaire">Glossaire</a><a href="#sources">Sources</a>
 </nav>
 <section id="anatomie">
 <p class="eyebrow">Organisation</p><h2>À l’intérieur d’une cellule</h2>
@@ -205,7 +207,7 @@ thead th { background: #e3f0e9 }
 <div class="controls" role="group" aria-label="Étapes de la division cellulaire">
 <button type="button" aria-pressed="true" data-stage="0">Interphase</button><button type="button" aria-pressed="false" data-stage="1">Condensation</button><button type="button" aria-pressed="false" data-stage="2">Séparation</button><button type="button" aria-pressed="false" data-stage="3">Cellules filles</button>
 </div>
-<canvas id="figure" width="600" height="270" aria-hidden="true"></canvas>
+<canvas id="figure" width="600" height="270" role="img" aria-label="Schéma pédagogique des chromosomes : utiliser les quatre boutons pour afficher les étapes de la division cellulaire. La description textuelle située dessous est mise à jour à chaque étape."></canvas>
 <div class="caption" aria-live="polite"><h3 id="stage-title">Chromatine décondensée</h3><p id="stage-text">Dans le noyau, la chromatine est relativement décondensée. L’ADN est copié pendant l’interphase, avant le début de la mitose.</p></div>
 <p class="note">Schéma simplifié avec trois chromosomes représentés. Tailles et formes schématiques.</p>
 </div>
