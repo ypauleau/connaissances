@@ -42,15 +42,15 @@ figcaption { margin-top: .8rem; color: var(--muted) }
 table { border-collapse: collapse; width: 100%; margin-top: 1rem }
 th,td { text-align: left; vertical-align: top; border: 1px solid var(--line); padding: .55rem .65rem }
 thead { background: #e3f0e9 }
-.bar-row { display: grid; grid-template-columns: minmax(8rem,13rem) minmax(3rem,1fr) 4.5rem; gap: .5rem; align-items: center; margin: .55rem 0 }
-.track { background: #e1ece6; border-radius: 1rem; height: .75rem }
-.track span { display: block; height: 100%; width: var(--value); border-radius: inherit; background: #247559 }
-.bar-row strong { text-align: right }
+
+
+
+
 details { padding: .7rem .85rem; border: 1px solid var(--line); border-radius: .4rem; margin-block: .5rem }
 summary { cursor: pointer; font-weight: 700 }
 details p { margin: .45rem 0 0 }
 footer { padding-block: 1.25rem }
-@media(max-width: 500px) { .bar-row{grid-template-columns: 1fr 4rem} .track{grid-row:2;grid-column:1/-1} th,td{padding:.35rem} }
+@media(max-width: 500px) { th,td{padding:.35rem} }
 </style>
 </head>
 <body>
@@ -59,7 +59,7 @@ footer { padding-block: 1.25rem }
 <div class="hero"><div class="wrap">
 <h1>Hérédité et risque de cancer</h1>
 <p class="lead">BRCA1 et BRCA2 participent à la réparation de l’ADN. Quand une personne hérite d’un variant pathogène de l’un de ces gènes, elle hérite d’une prédisposition à certains cancers.</p>
-<nav aria-label="Sommaire de la page"><a href="#transmission">Transmission</a><a href="#reparation">Réparation de l’ADN</a><a href="#risques">Comparer les risques</a><a href="#hommes">Risques chez les hommes</a><a href="#test">Test génétique</a><a href="#depistage">Dépistage</a><a href="#prevention">Prévention et chirurgie</a></nav>
+<nav aria-label="Sommaire de la page"><a href="#transmission">Transmission</a><a href="#reparation">Réparation de l’ADN</a><a href="#risques">Risques chez les femmes et les hommes</a><a href="#test">Test génétique</a><a href="#depistage">Dépistage</a><a href="#prevention">Prévention et chirurgie</a></nav>
 </div></div>
 <div class="wrap">
 <section class="panel" id="transmission">
@@ -90,35 +90,26 @@ footer { padding-block: 1.25rem }
 </div><figcaption>Modèle simplifié des deux événements. Le premier est hérité. Le second est acquis dans une cellule du corps et concerne sa descendance cellulaire.</figcaption></figure>
 </section>
 <section class="panel" id="risques">
-<h2>De combien le risque augmente-t-il ?</h2>
-<p>Les chiffres ci-dessous sont des estimations <strong>sur la vie entière</strong> tirées des données synthétisées par le National Cancer Institute. Ils décrivent des groupes de personnes et varient selon les études et les populations.</p>
-<figure aria-label="Comparaison du risque de cancer du sein chez les femmes">
-<h3>Cancer du sein chez les femmes</h3>
-<div class="bar-row"><span>Population générale</span><div class="track" aria-hidden="true"><span style="--value:13%"></span></div><strong>~13 %</strong></div>
-<div class="bar-row"><span>Variant BRCA1 ou BRCA2</span><div class="track" aria-hidden="true"><span style="--value:60%"></span></div><strong>&gt;60 %</strong></div>
-<figcaption>Sur 100 femmes, environ 13 dans la population générale et plus de 60 parmi celles qui ont hérité d’un variant pathogène de BRCA1 ou BRCA2. La deuxième barre représente le seuil de 60 %.</figcaption>
-</figure>
+<h2>Quels risques chez les femmes et les hommes ?</h2>
+<p>Le tableau compare la population générale et les personnes ayant hérité d’un variant pathogène de BRCA1 ou BRCA2. L’horizon indiqué précise jusqu’à quel âge le risque est estimé, ou s’il est calculé sur la vie entière.</p>
 <div class="table-wrap"><table>
-<caption>Risque sur la vie entière chez les femmes d’après le National Cancer Institute</caption>
-<thead><tr><th scope="col">Cancer</th><th scope="col">Population générale</th><th scope="col">Variant BRCA1</th><th scope="col">Variant BRCA2</th></tr></thead>
-<tbody><tr><th scope="row">Sein</th><td>~13 %</td><td>&gt;60 %</td><td>&gt;60 %</td></tr><tr><th scope="row">Ovaire*</th><td>~1,1 %</td><td>39–58 %</td><td>13–29 %</td></tr></tbody>
+<caption>Risques de cancer estimés d’après le National Cancer Institute</caption>
+<thead><tr><th scope="col">Cancer et horizon</th><th scope="col">Population générale</th><th scope="col">Variant BRCA1</th><th scope="col">Variant BRCA2</th></tr></thead>
+<tbody aria-label="Chez les femmes">
+<tr><th scope="row">Sein chez les femmes · vie entière</th><td>~13 %</td><td>&gt;60 %</td><td>&gt;60 %</td></tr>
+<tr><th scope="row">Ovaire* · vie entière</th><td>~1,1 %</td><td>39–58 %</td><td>13–29 %</td></tr>
+</tbody>
+<tbody id="hommes" aria-label="Chez les hommes">
+<tr><th scope="row">Sein chez les hommes · d’ici 70 ans</th><td>~0,1 %</td><td>0,2–1,2 %</td><td>1,8–7,1 %</td></tr>
+<tr><th scope="row">Prostate · d’ici 80 ans</th><td>~10,6 %</td><td>7–26 %</td><td>19–61 %</td></tr>
+</tbody>
+<tbody aria-label="Femmes et hommes">
+<tr><th scope="row">Pancréas · vie entière, sexes confondus</th><td>~1,7 %</td><td>Jusqu’à 5 %</td><td>5–10 %</td></tr>
+</tbody>
 </table></div>
 <p>* Le NCI regroupe ici les cancers de l’ovaire, des trompes de Fallope et le cancer péritonéal primitif.</p>
-<p>Le risque de cancer du pancréas peut également augmenter. Les chiffres sur le sein masculin, la prostate et le pancréas sont présentés ci-dessous.</p>
-<p>La <strong>pénétrance</strong> décrit la proportion de personnes porteuses qui développent une maladie donnée à un âge donné ou sur leur vie entière. Elle est incomplète ici, car certaines personnes porteuses ne développeront jamais le cancer considéré.</p>
-</section>
-<section class="panel" id="hommes">
-<h2>Quels risques chez les hommes ?</h2>
-<p>Les risques de cancer du sein masculin et de la prostate sont particulièrement élevés chez les porteurs d’un variant pathogène de BRCA2. Le cancer du sein reste toutefois beaucoup moins fréquent chez les hommes que chez les femmes, même chez les porteurs. Le risque de cancer du pancréas concerne les deux sexes.</p>
-<div class="table-wrap"><table>
-<caption>Risques estimés d’après le National Cancer Institute</caption>
-<thead><tr><th scope="col">Cancer et horizon</th><th scope="col">Population générale</th><th scope="col">Variant BRCA1</th><th scope="col">Variant BRCA2</th></tr></thead>
-<tbody>
-<tr><th scope="row">Sein masculin · d’ici 70 ans</th><td>~0,1 %</td><td>0,2–1,2 %</td><td>1,8–7,1 %</td></tr>
-<tr><th scope="row">Prostate · d’ici 80 ans</th><td>~10,6 %</td><td>7–26 %</td><td>19–61 %</td></tr>
-<tr><th scope="row">Pancréas · vie entière, sexes confondus</th><td>~1,7 %</td><td>Jusqu’à 5 %</td><td>5–10 %</td></tr>
-</tbody></table></div>
-<p>Les âges de référence diffèrent selon le cancer. Les fourchettes reflètent des différences entre études, populations et histoires familiales. Pour la prostate, la fourchette BRCA1 chevauche l’estimation de référence, tandis que l’augmentation du risque est mieux établie pour BRCA2.</p>
+<p>Pour la prostate, l’augmentation du risque est mieux établie pour BRCA2. La fourchette BRCA1 chevauche l’estimation de la population générale. Les estimations varient selon les études et décrivent des groupes de personnes.</p>
+<p>La <strong>pénétrance</strong> est la proportion de personnes porteuses qui développent la maladie au cours d’une période donnée. Elle est dite incomplète lorsque certaines personnes porteuses ne développent jamais le cancer considéré.</p>
 <p><a href="https://www.cancer.gov/about-cancer/causes-prevention/genetics/brca-fact-sheet">National Cancer Institute · Risques de cancer associés à BRCA1 et BRCA2</a></p>
 </section>
 <section class="panel" id="test">
